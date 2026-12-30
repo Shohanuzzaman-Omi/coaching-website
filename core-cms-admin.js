@@ -63,7 +63,7 @@ var CMS_UI_BN={
  'Delivery charge (৳)':'ডেলিভারি চার্জ (৳)','Save settings':'সেটিংস সেভ করুন',
  'Change PIN':'PIN বদলান','New PIN':'নতুন PIN','Backup':'ব্যাকআপ',
  '⬇ Export JSON':'⬇ JSON এক্সপোর্ট','⬆ Import JSON':'⬆ JSON ইমপোর্ট',
- 'General':'সাধারণ','Delivery':'ডেলিভারি','SEO':'SEO','Activate':'চালু করুন',
+ 'General':'সাধারণ','Delivery':'ডেলিভারি','SEO':'SEO','Security & Backup':'নিরাপত্তা ও ব্যাকআপ','Activate':'চালু করুন',
  'Deactivate':'বন্ধ করুন','Active':'চালু','Inactive':'বন্ধ','All':'সব',
  'Bulk: Delete selected':'Bulk: বাছাই করা delete','Apply':'প্রয়োগ করুন',
  'Bulk actions…':'Bulk action…','Search…':'খুঁজুন…','Remove':'সরান',
@@ -260,11 +260,26 @@ var CSS=[
 '.cmsPlugin .acts a{display:inline-block;color:#fff;background:var(--cms-grad);padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:750;cursor:pointer;box-shadow:0 8px 20px rgba(124,58,237,.32);transition:transform .2s,filter .2s}',
 '.cmsPlugin .acts a:hover{transform:translateY(-2px);filter:brightness(1.1)}',
 '.cmsPlugin .acts a.deact{background:#fff;color:#be123c;border:1.5px solid rgba(225,29,72,.4);box-shadow:none}',
-'/* settings pill sub-nav */',
-'.cmsSubnav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px;padding:6px;background:rgba(255,255,255,.65);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-radius:999px;box-shadow:var(--cms-shadow);width:fit-content;max-width:100%}',
-'.cmsSubnav button{background:transparent;border:0;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:650;color:#4c1d95;cursor:pointer;transition:background .22s,color .22s,transform .22s}',
+'.cmsPlugin.locked{opacity:.92;background:linear-gradient(120deg,rgba(254,243,199,.75),rgba(255,255,255,.55));border-color:rgba(217,119,6,.35);border-style:dashed}',
+'.cmsPlugin .acts{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}',
+'.cmsPlugin .acts a.wa{background:linear-gradient(120deg,#16a34a,#059669);box-shadow:0 8px 20px rgba(22,163,74,.3)}',
+'.cmsPlugin .acts a.unlock{background:#fff;color:#92400e;border:1.5px solid rgba(217,119,6,.5);box-shadow:none}',
+'.badge.paid{background:linear-gradient(120deg,#fef3c7,#ffedd5)!important;color:#92400e!important}',
+'.badge.included{background:linear-gradient(120deg,#dbeafe,#e0e7ff)!important;color:#3730a3!important}',
+'.badge.unlocked{background:linear-gradient(120deg,#dcfce7,#fef9c3)!important;color:#166534!important}',
+'.cmsTierSum{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 2px}',
+'.cmsTierSum span{border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;background:rgba(124,58,237,.08);color:#4c1d95}',
+'/* settings real tabs: click opens only that section (no scroll/hash jump) */',
+'.cmsSubnav{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scroll-snap-type:x proximity;margin:0 0 18px;padding:6px;background:rgba(255,255,255,.65);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-radius:20px;box-shadow:var(--cms-shadow);width:fit-content;max-width:100%}',
+'.cmsSubnav::-webkit-scrollbar{height:5px}.cmsSubnav::-webkit-scrollbar-thumb{background:rgba(124,58,237,.35);border-radius:99px}',
+'.cmsSubnav button{flex:0 0 auto;scroll-snap-align:start;display:inline-flex;align-items:center;gap:7px;min-height:44px;background:transparent;border:0;border-radius:14px;padding:10px 18px;font-size:14px;font-weight:650;color:#4c1d95;cursor:pointer;white-space:nowrap;transition:background .22s,color .22s,transform .22s,box-shadow .22s}',
 '.cmsSubnav button:hover{background:rgba(124,58,237,.12);transform:translateY(-1px)}',
+'.cmsSubnav button:focus-visible{outline:3px solid rgba(6,182,212,.6);outline-offset:2px}',
 '.cmsSubnav button.on{background:var(--cms-grad);color:#fff;box-shadow:0 9px 22px rgba(124,58,237,.38)}',
+'[data-cms-set-panel][hidden]{display:none!important}',
+'[data-cms-set-panel]{animation:cmsRise .35s cubic-bezier(.22,1,.36,1) both}',
+'.cmsSetGroup{margin:20px 0 4px;padding-top:16px;border-top:1px solid rgba(124,58,237,.12);font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6d28d9}',
+'.cmsSetGroup:first-of-type{margin-top:6px;padding-top:0;border-top:0}',
 '.cmsWelcome{position:relative;overflow:hidden;background:radial-gradient(420px 200px at 92% -20%,rgba(163,230,53,.5),transparent 60%),linear-gradient(125deg,#17113f,#3b1470 55%,#065a6e);border:0;border-radius:24px;padding:26px;margin-bottom:18px;color:#eef2ff;box-shadow:0 24px 52px rgba(23,17,63,.35)}',
 '.cmsWelcome h2{margin:0 0 7px;color:#fff;font-weight:850;letter-spacing:-.025em;font-size:25px}',
 '.cmsWelcome small{color:#c7d2fe!important;font-size:14px}',
@@ -278,7 +293,7 @@ var CSS=[
 '#cmsTopbar{left:0}#cmsContent{margin-left:0;padding:20px 15px 70px}#cmsBurger{display:block}',
 '#cmsTopbar .site{max-width:34vw}#cmsTopbar .hideM{display:none}',
 '#cmsContent h1.cmsTitle{font-size:25px}',
-'.item{flex-direction:row!important;flex-wrap:wrap}.cmsPlugin{flex-direction:column}.cmsSubnav{width:100%;border-radius:20px}}',
+'.item{flex-direction:row!important;flex-wrap:wrap}.cmsPlugin{flex-direction:column}.cmsSubnav{width:100%;border-radius:18px}.cmsSubnav button{padding:10px 15px}}',
 '@media(max-width:560px){#cmsTopbar .site{display:none}#cmsTopbar{gap:8px;padding:0 12px}}',
 '@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;scroll-behavior:auto!important}.card:hover,.stat:hover,.item:hover,#tabs button:hover,.btn:hover,.btn2:hover{transform:none}}'
 ].join('\n');
@@ -336,9 +351,41 @@ function renderNotice(){
 }
 
 /* ================= tabs: familiar sidebar menu, own futuristic skin ================= */
+/* Plugin tiers (অমি, 2026-12-30): preset plugins are INCLUDED in the
+   website price; anything beyond the preset is a PAID add-on and stays
+   locked until the provider grants it (server entitlement, or the
+   provider unlock code in this local demo — only its SHA-256 hash is
+   in this file, the code itself is documented for অমি in README only,
+   never shown in the UI). */
+var CMS_PROVIDER_WA='8801323579979';
+var CMS_UNLOCK_HASH='6dc17ca0498ff4325978d505ea1dd09692ca522b6d74bbd908123307dd2cd535';
+function cmsEntitlements(){return load('entitlements',{})||{}}
 function cmsFeatures(){
- if(window.CoreCMSModules)return CoreCMSModules.resolveFeatures(CFG.type||MODE,load('features',{})||{});
- return{type:MODE,state:{checkout:true},on:['checkout']};
+ if(window.CoreCMSModules)return CoreCMSModules.resolveFeatures(
+  CFG.type||MODE,load('features',{})||{},cmsEntitlements());
+ return{type:MODE,state:{checkout:true},on:['checkout'],tiers:{},locked:[]};
+}
+function cmsTier(id){
+ if(!window.CoreCMSModules)return 'included';
+ return CoreCMSModules.tierFor(CFG.type||MODE,id,cmsEntitlements());
+}
+function cmsSha256(text){
+ if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))
+   .then(function(buf){return [].slice.call(new Uint8Array(buf))
+    .map(function(b){return b.toString(16).padStart(2,'0')}).join('')});
+ }
+ return Promise.resolve('');
+}
+function cmsAskUnlock(onOk){
+ var code=prompt(T('Enter the unlock code from your provider (given after payment):',
+  'Provider-এর unlock code দিন (payment-এর পর দেওয়া হয়):'));
+ if(code==null)return;
+ cmsSha256(code.trim()).then(function(hash){
+  if(hash===CMS_UNLOCK_HASH)onOk();
+  else{notice(T('Wrong unlock code. Please contact your provider to activate this paid plugin.',
+   'ভুল unlock code। এই paid plugin চালু করতে provider-এর সঙ্গে যোগাযোগ করুন।'),'err');renderNotice();}
+ });
 }
 /* sidebar order + familiar labels/icons; tab ids unchanged underneath */
 var MENU=[
@@ -409,12 +456,13 @@ renderTabs=function(){origTabs();
 /* ================= render dispatch + page furniture ================= */
 function cmsTitles(){return{dash:T('Dashboard','ড্যাশবোর্ড'),
  appearance:T('Appearance — Customize','অ্যাপিয়ারেন্স — কাস্টমাইজ'),features:T('Plugins','প্লাগইন'),
- checkout:T('Settings — Payment','সেটিংস — পেমেন্ট'),set:T('Settings — General','সেটিংস — সাধারণ'),
+ checkout:T('Settings — Payment','সেটিংস — পেমেন্ট'),set:cmsSettingsTitle(),
  pages:T('Pages','পেজ'),media:T('Media Library','মিডিয়া লাইব্রেরি'),
  customers:T('Customers','কাস্টমার'),pos:T('Tools — POS Connect','টুলস — POS কানেক্ট')}}
 function payCfg(){return CoreCMS.settings()}
 function field(id,label,val,ph){return '<label>'+label+'</label><input id="'+id+'" value="'+esc(val||'')+'" placeholder="'+(ph||'')+'">'}
 render=function(){
+ if(tab==='set'&&cmsSettingsTab()==='payment'){tab='checkout';renderTabs()}
  if(tab==='checkout'){renderCheckout()}
  else if(tab==='features'){renderFeatures()}
  else if(tab==='appearance'){renderAppearance()}
@@ -508,14 +556,87 @@ function renderAppearance(){
   +'<div style="flex:1"><label>'+T('Accent colour','Accent রঙ')+'</label>'
   +'<input type="color" id="cmsAccent" value="'+esc(th.accent||'#f5b301')+'" style="height:42px;padding:3px!important"></div></div>'
   +'<button class="btn" onclick="cmsSaveAppearance()">'+T('Publish changes','পরিবর্তন প্রকাশ করুন')+'</button></div>'
+  +footerCardHTML(s)
   +'<div class="card"><h3>'+T('Menus &amp; widgets','মেনু ও widget')+'</h3><p><small>'
   +T('Menu/footer phone, WhatsApp and address are changed in Settings &gt; General — change once, it updates everywhere.','Menu/footer-এর phone, WhatsApp আর ঠিকানা Settings &gt; General থেকে বদলায় — এক জায়গায় বদলালে সব জায়গায় বদলে যায়।')+'</small></p>'
-  +'<button class="btn2" onclick="tab=\'set\';renderTabs();render()">'+T('Settings → General','সেটিংস → সাধারণ')+'</button></div>';
+  +'<button class="btn2" onclick="cmsSettingsGo(\'general\')">'+T('Settings → General','সেটিংস → সাধারণ')+'</button></div>';
  var f=document.getElementById('cmsLogoFile');
  if(f)f.onchange=function(){var file=f.files[0];if(!file)return;
   if(file.size>400*1024){notice(T('Keep the logo under 400KB','Logo 400KB-এর মধ্যে রাখুন'),'err');renderNotice();return}
   var r=new FileReader();r.onload=function(){document.getElementById('cmsLogo').value=r.result};r.readAsDataURL(file)};
+ cmsFootPreview();
+ ['cmsFootAbout','cmsFootCopy','cmsFootCredit'].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.addEventListener('input',cmsFootPreview);});
 }
+/* ================= Appearance > Footer =================
+   Footer text / link columns / social / copyright are owner-editable;
+   the small provider credit stays subtle in the bottom bar (default ON,
+   owner can switch it off — e.g. on a paid white-label plan). */
+function footerCardHTML(s){
+ var fc=CoreCMS.footerCfg(s);
+ function linksField(id,label,val){
+  return '<label>'+label+'</label><textarea id="'+id+'" rows="4" '
+   +'placeholder="Menu | #menu&#10;Reviews | #reviews&#10;Facebook | https://facebook.com/…">'
+   +esc(val||'')+'</textarea>'
+   +'<p><small>'+T('One link per line: Label | URL','প্রতি লাইনে একটা link: Label | URL')+'</small></p>';
+ }
+ return '<div class="card"><h3>🦶 '+T('Footer','ফুটার')+'</h3>'
+  +'<p><small>'+T('The footer is organised automatically — brand, links and contact columns, then a bottom bar. Edit the words here; phone, WhatsApp and address come from Settings &gt; General.','Footer নিজে নিজে organize হয় — brand, link আর contact column, নিচে bottom bar। লেখা এখানে বদলান; phone, WhatsApp আর ঠিকানা Settings &gt; General থেকে আসে।')+'</small></p>'
+  +'<label>'+T('Footer about text','Footer-এর পরিচিতি লেখা')+'</label>'
+  +'<textarea id="cmsFootAbout" rows="3" placeholder="'+esc(T('One or two lines about the business…','ব্যবসা নিয়ে এক-দুই লাইন…'))+'">'+esc(fc.about)+'</textarea>'
+  +'<div class="row"><div style="flex:1">'
+  +field('cmsFootCol1Title',T('Column 1 heading','Column 1-এর heading'),fc.col1_title,'Explore')
+  +linksField('cmsFootCol1',T('Column 1 links','Column 1-এর link'),fc.col1_links)
+  +'</div><div style="flex:1">'
+  +field('cmsFootCol2Title',T('Column 2 heading','Column 2-এর heading'),fc.col2_title,'Quick links')
+  +linksField('cmsFootCol2',T('Column 2 links','Column 2-এর link'),fc.col2_links)
+  +'</div></div>'
+  +'<p class="cmsSetGroup">🔗 '+T('Social links (icons appear in the footer)','Social link (footer-এ icon আসবে)')+'</p>'
+  +'<div class="row"><div style="flex:1">'+field('cmsFootFb','Facebook',fc.social.facebook,'https://facebook.com/…')+'</div>'
+  +'<div style="flex:1">'+field('cmsFootIg','Instagram',fc.social.instagram,'https://instagram.com/…')+'</div></div>'
+  +'<div class="row"><div style="flex:1">'+field('cmsFootYt','YouTube',fc.social.youtube,'https://youtube.com/@…')+'</div>'
+  +'<div style="flex:1">'+field('cmsFootLi','LinkedIn',fc.social.linkedin,'https://linkedin.com/…')+'</div></div>'
+  +field('cmsFootCopy',T('Copyright line (after © year)','Copyright লাইন (© বছরের পরে)'),fc.copyright,
+    T('Your Business. All rights reserved.','আপনার ব্যবসা। সর্বস্বত্ব সংরক্ষিত।'))
+  +'<label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;cursor:pointer">'
+  +'<input type="checkbox" id="cmsFootCredit" '+(fc.credit_on?'checked':'')+' style="width:auto;margin-top:3px">'
+  +'<span><b>'+T('Show developer credit','Developer credit দেখান')+'</b><br><small>'
+  +T('A small, quiet “✦ Crafted by Shohanuzzaman” in the footer bottom bar — it never competes with your brand. Switch off only on a white-label plan.','Footer-এর bottom bar-এ ছোট, শান্ত “✦ Crafted by Shohanuzzaman” — আপনার brand-এর সঙ্গে কখনো পাল্লা দেয় না। White-label plan ছাড়া বন্ধ করবেন না।')
+  +'</small></span></label>'
+  +'<div id="cmsFootPreview" style="background:#101828;color:#e8eefc;border-radius:14px;padding:16px 18px;margin:6px 0 14px"></div>'
+  +'<button class="btn" onclick="cmsSaveFooter()">'+T('Publish footer','Footer প্রকাশ করুন')+'</button></div>';
+}
+function cmsFootPreview(){
+ var box=document.getElementById('cmsFootPreview');if(!box)return;
+ var s=payCfg(),biz=s.biz||CFG.biz||'Your Business';
+ var about=(document.getElementById('cmsFootAbout')||{}).value||'';
+ var copy=(document.getElementById('cmsFootCopy')||{}).value||(biz+'. All rights reserved.');
+ var credit=(document.getElementById('cmsFootCredit')||{}).checked;
+ box.innerHTML='<div style="font-weight:800;font-size:17px">'+esc(biz)+'</div>'
+  +(about?'<p style="opacity:.75;font-size:13px;line-height:1.6;margin:8px 0 0">'+esc(about)+'</p>':'')
+  +'<div style="border-top:1px solid #ffffff2b;margin-top:16px;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;font-size:12.5px">'
+  +'<span style="opacity:.72">© '+new Date().getFullYear()+' '+esc(copy)+'</span>'
+  +(credit?'<span style="font-size:11.5px;opacity:.5;letter-spacing:.3px">✦ Crafted by '
+    +'<span style="font-weight:650;border-bottom:1px dotted #ffffff88">Shohanuzzaman</span></span>':'')
+  +'</div>'
+  +'<p style="opacity:.45;font-size:11px;margin:12px 0 0">'+T('Preview — bottom bar only. Full footer shows on the website.','Preview — শুধু bottom bar। পুরো footer website-এ দেখাবে।')+'</p>';
+}
+window.cmsSaveFooter=function(){
+ var s=payCfg();
+ s.footer={about:document.getElementById('cmsFootAbout').value.trim(),
+  copyright:document.getElementById('cmsFootCopy').value.trim(),
+  col1_title:document.getElementById('cmsFootCol1Title').value.trim(),
+  col1_links:document.getElementById('cmsFootCol1').value.trim(),
+  col2_title:document.getElementById('cmsFootCol2Title').value.trim(),
+  col2_links:document.getElementById('cmsFootCol2').value.trim(),
+  social:{facebook:document.getElementById('cmsFootFb').value.trim(),
+   instagram:document.getElementById('cmsFootIg').value.trim(),
+   youtube:document.getElementById('cmsFootYt').value.trim(),
+   linkedin:document.getElementById('cmsFootLi').value.trim()},
+  credit_on:document.getElementById('cmsFootCredit').checked};
+ settings=s;save('settings',settings);
+ notice(T('Footer published — it will apply on the website','Footer published — website-এ apply হবে'));render();
+};
 window.cmsSaveAppearance=function(){
  var s=payCfg();
  s.logo=document.getElementById('cmsLogo').value.trim();
@@ -611,93 +732,266 @@ var CMS_MODULE_DESC_BN={
  staff:'Role permission সহ owner/manager/staff login।',
  reports:'Sales/orders/leads সারসংক্ষেপ, top item, period মোট।',
  theme:'Brand রঙ, accent, logo — পুরো website-এ apply হয়।',
- seo:'প্রতি site-এর title, meta description, OG ছবি, schema।'};
+ seo:'প্রতি site-এর title, meta description, OG ছবি, schema।',
+ abandoned_carts:'অসম্পূর্ণ cart দেখুন, customer ফেরাতে reminder draft পাঠান।',
+ webhooks:'Order/lead-এর signed webhook আপনার অন্য tool-এ পাঠান।'};
+function cmsPluginRequestUrl(m){
+ var msg=T('Hello, I want to activate the paid plugin "'+m.label+'" (৳'+m.price
+   +'/month) on my website ('+(CFG.biz||CFG.slug)+', type: '+(CFG.type||MODE)
+   +'). Please tell me how to pay.',
+  'আসসালামু আলাইকুম, আমার website ('+(CFG.biz||CFG.slug)+', type: '+(CFG.type||MODE)
+   +')-এ paid plugin "'+(m.labelBn||m.label)+'" (৳'+m.price
+   +'/মাস) চালু করতে চাই। Payment কীভাবে করব জানাবেন।');
+ return 'https://wa.me/'+CMS_PROVIDER_WA+'?text='+encodeURIComponent(msg);
+}
 function renderFeatures(){
  var v=document.getElementById('view'),R=CoreCMSModules,feats=cmsFeatures();
- var h='<div class="card"><h3>🔌 '+T('Plugins — choose which systems are on','প্লাগইন — কোন system চালু থাকবে')+'</h3>'
-  +'<p><small>'+T('Every system is built in. <b>Activate</b> what you need, <b>Deactivate</b> what you do not. A deactivated module hides its menu and website section.','সব system build করা আছে, যেটা লাগবে <b>Activate</b>, যেটা লাগবে না <b>Deactivate</b>। Deactivate করা module-এর menu ও website section দেখাবে না।')+'</small></p>'
-  +'<label>'+T('Website type preset (plugin bundle)','Website type preset (plugin bundle)')+'</label><select id="cmsPreset">'
+ var tiers=feats.tiers||{};
+ var inc=R.MODULES.filter(function(m){return tiers[m.id]==='included'});
+ var unl=R.MODULES.filter(function(m){return tiers[m.id]==='paid_unlocked'});
+ var lck=R.MODULES.filter(function(m){return tiers[m.id]==='paid_locked'});
+ var monthly=unl.reduce(function(a,m){return a+(m.price||0)},0);
+ var h='<div class="card"><h3>🔌 '+T('Plugins — included & paid add-ons','প্লাগইন — included ও paid add-on')+'</h3>'
+  +'<p><small>'+T('Plugins marked <b>Included</b> come with your website ('+esc(feats.type)
+    +' bundle) at no extra cost — Activate/Deactivate them freely. '
+    +'Plugins marked <b>Paid add-on</b> are extra systems beyond your bundle: '
+    +'they need extra payment and are unlocked by your provider, so they cannot be switched on from here alone.',
+    '<b>Included</b> plugin গুলো আপনার website ('+esc(feats.type)
+    +' bundle)-এর সঙ্গে বাড়তি খরচ ছাড়াই আছে — ইচ্ছেমতো Activate/Deactivate করুন। '
+    +'<b>Paid add-on</b> plugin গুলো bundle-এর বাইরের বাড়তি system: '
+    +'এগুলোতে extra payment লাগে এবং provider unlock করে দেন, তাই এখান থেকে একা চালু করা যায় না।')+'</small></p>'
+  +'<div class="cmsTierSum"><span>✅ '+T('Included','Included')+': '+inc.length+'</span>'
+  +'<span>🔓 '+T('Paid add-ons unlocked','Paid add-on unlocked')+': '+unl.length
+  +(monthly?' (৳'+monthly.toLocaleString()+'/'+T('month','মাস')+')':'')+'</span>'
+  +'<span>🔒 '+T('Paid add-ons available','Paid add-on পাওয়া যাবে')+': '+lck.length+'</span>'
+  +'<span>'+T('Active','চালু')+': '+feats.on.length+' / '+R.MODULES.length+'</span></div>'
+  +'<label>'+T('Your website bundle (plugin preset)','আপনার website bundle (plugin preset)')+'</label><select id="cmsPreset">'
   +Object.keys(R.PRESETS).map(function(t){
-    return '<option value="'+t+'"'+(feats.type===t?' selected':'')+'>'+t+' ('+R.PRESETS[t].length+' '+T('plugins','প্লাগইন')+')</option>'}).join('')
+    return '<option value="'+t+'"'+(feats.type===t?' selected':'')+'>'+t+' ('+R.PRESETS[t].length+' '+T('included plugins','included plugin')+')</option>'}).join('')
   +'</select><button class="btn2" onclick="cmsApplyPreset()" style="margin-left:8px">'+T('Apply preset','Preset apply করুন')+'</button>'
-  +'<p><small>'+T('Active','চালু')+': <b>'+feats.on.length+' / '+R.MODULES.length+'</b> · '+T('type','ধরন')+': '+esc(feats.type)+'</small></p></div>';
+  +'<p><small>'+T('Changing the bundle changes which plugins are included, so it is done by your provider (unlock code required).',
+    'Bundle বদলালে কোন plugin included হবে তা বদলে যায়, তাই এটি provider করেন (unlock code লাগবে)।')+'</small></p></div>';
  R.GROUPS.forEach(function(g){
   var mods=R.MODULES.filter(function(m){return m.group===g.id});
   h+='<div class="card"><h3>'+esc(T(g.label,g.labelBn))+(cmsLang()==='bn'?' · '+esc(g.label):'')+'</h3>'
    +mods.map(function(m){
-     var on=!!feats.state[m.id];
-     return '<div class="cmsPlugin '+(on?'active':'inactive')+'"><div>'
-      +'<b style="color:#4c1d95">'+esc(T(m.label,m.labelBn))+'</b>'+(cmsLang()==='bn'?' <small>'+esc(m.label)+'</small>':'')
-      +(on?' <span class="badge">'+T('Active','চালু')+'</span>':'')
-      +'<br><small>'+esc(T(m.desc,CMS_MODULE_DESC_BN[m.id]||m.desc))+(m.requires.length?' · '+T('Requires: ','লাগবে: ')+m.requires.join(', '):'')+'</small></div>'
-      +'<span class="acts">'+(on
+     var on=!!feats.state[m.id],tier=tiers[m.id]||'included',locked=tier==='paid_locked';
+     var tierBadge=tier==='included'
+       ?' <span class="badge included">'+T('Included','Included')+'</span>'
+       :tier==='paid_unlocked'
+       ?' <span class="badge unlocked">🔓 '+T('Paid add-on · Unlocked','Paid add-on · Unlocked')
+         +' · ৳'+m.price+'/'+T('month','মাস')+'</span>'
+       :' <span class="badge paid">🔒 '+T('Paid add-on','Paid add-on')
+         +' · ৳'+m.price+'/'+T('month','মাস')+'</span>';
+     var acts=locked
+       ?'<a class="wa" target="_blank" rel="noopener" href="'+cmsPluginRequestUrl(m)+'">💬 '
+         +T('Request on WhatsApp','WhatsApp-এ অনুরোধ করুন')+'</a>'
+         +'<a class="unlock" onclick="cmsUnlockPlugin(\''+m.id+'\')">🔑 '
+         +T('Unlock code','Unlock code')+'</a>'
+       :(on
         ?'<a class="deact" onclick="cmsTogglePlugin(\''+m.id+'\',false)">'+T('Deactivate','বন্ধ করুন')+'</a>'
-        :'<a onclick="cmsTogglePlugin(\''+m.id+'\',true)">'+T('Activate','চালু করুন')+'</a>')+'</span></div>'}).join('')
+        :'<a onclick="cmsTogglePlugin(\''+m.id+'\',true)">'+T('Activate','চালু করুন')+'</a>');
+     return '<div class="cmsPlugin '+(on?'active':'inactive')+(locked?' locked':'')
+      +'" data-tier="'+tier+'"><div>'
+      +'<b style="color:#4c1d95">'+esc(T(m.label,m.labelBn))+'</b>'+(cmsLang()==='bn'?' <small>'+esc(m.label)+'</small>':'')
+      +tierBadge
+      +(on?' <span class="badge">'+T('Active','চালু')+'</span>':'')
+      +'<br><small>'+esc(T(m.desc,CMS_MODULE_DESC_BN[m.id]||m.desc))+(m.requires.length?' · '+T('Requires: ','লাগবে: ')+m.requires.join(', '):'')
+      +(locked?'<br>'+T('Extra payment required — message your provider on WhatsApp, pay, and the plugin will be unlocked for you.',
+        'Extra payment লাগবে — WhatsApp-এ provider-কে message করুন, payment করুন, plugin unlock করে দেওয়া হবে।'):'')
+      +'</small></div>'
+      +'<span class="acts">'+acts+'</span></div>'}).join('')
    +'</div>';
  });
  v.innerHTML=h;
 }
-window.cmsTogglePlugin=function(id,on){
- var over=load('features',{})||{};over[id]=on;
- var resolved=CoreCMSModules.resolveFeatures(CFG.type||MODE,over);
- save('features',resolved.state);
+window.cmsUnlockPlugin=function(id){
  var m=CoreCMSModules.BY_ID[id];
+ cmsAskUnlock(function(){
+  var ent=cmsEntitlements();
+  ent[id]={unlocked_at:new Date().toISOString(),source:'unlock_code'};
+  save('entitlements',ent);
+  var over=load('features',{})||{};over[id]=true;
+  var resolved=CoreCMSModules.resolveFeatures(CFG.type||MODE,over,ent);
+  save('features',resolved.state);
+  notice((m?T(m.label,m.labelBn):id)+T(' unlocked and activated ✓',' unlock হয়ে চালু হয়েছে ✓'));
+  renderTabs();render();
+ });
+};
+window.cmsTogglePlugin=function(id,on){
+ var m=CoreCMSModules.BY_ID[id];
+ if(on&&cmsTier(id)==='paid_locked'){
+  notice((m?T(m.label,m.labelBn):id)+' — '
+   +T('paid add-on (৳'+(m?m.price:0)+'/month). Extra payment and provider unlock are required; use Request on WhatsApp.',
+      'paid add-on (৳'+(m?m.price:0)+'/মাস)। Extra payment ও provider unlock লাগবে; WhatsApp-এ অনুরোধ করুন।'),'warn');
+  renderNotice();return;
+ }
+ var over=load('features',{})||{};over[id]=on;
+ var resolved=CoreCMSModules.resolveFeatures(CFG.type||MODE,over,cmsEntitlements());
+ save('features',resolved.state);
  notice((m?T(m.label,m.labelBn):id)+(resolved.state[id]?T(' activated ✓',' চালু হয়েছে ✓'):T(' deactivated',' বন্ধ হয়েছে')));
  renderTabs();render();
 };
 window.cmsApplyPreset=function(){
  var t=document.getElementById('cmsPreset').value;
- if(!confirm(T('Applying the '+t+' preset will Activate/Deactivate plugins to match it. Continue?',t+' preset apply করলে plugin Activate/Deactivate preset অনুযায়ী হয়ে যাবে। চলবে?')))return;
- var on=CoreCMSModules.PRESETS[t],over={};
- CoreCMSModules.MODULES.forEach(function(m){over[m.id]=on.indexOf(m.id)>=0});
- save('features',over);save('cms_type',t);CFG.type=t;
- notice(T('Preset applied: ','Preset apply হয়েছে: ')+t);renderTabs();render();
+ if(t===(CFG.type||MODE)){notice(T('This bundle is already applied.','এই bundle ইতিমধ্যে apply করা আছে।'));renderNotice();return}
+ cmsAskUnlock(function(){
+  if(!confirm(T('Applying the '+t+' preset will Activate/Deactivate plugins to match it. Continue?',t+' preset apply করলে plugin Activate/Deactivate preset অনুযায়ী হয়ে যাবে। চলবে?')))return;
+  var on=CoreCMSModules.PRESETS[t],over={};
+  CoreCMSModules.MODULES.forEach(function(m){over[m.id]=on.indexOf(m.id)>=0});
+  save('features',over);save('cms_type',t);CFG.type=t;
+  notice(T('Preset applied: ','Preset apply হয়েছে: ')+t);renderTabs();render();
+ });
 };
 
-/* ================= Settings grouped: General / Payment / Delivery / SEO ================= */
+/* ================= Settings: real tabs (General / Payment / Delivery / SEO / Security)
+   অমি (2026-12-30): the top buttons must open that section as a tab — only
+   that section visible, active tab highlighted — NOT scroll/hash to a card
+   further down one long page. Last tab is remembered per site; the tab bar
+   scrolls horizontally on mobile; full keyboard support (Tab + ←/→/Home/End,
+   roving tabindex, aria tab/tabpanel). Switching inside Settings toggles
+   panels in place (no re-render, no scroll jump, unsaved edits kept);
+   Payment lives in the checkout render, so crossing to/from it re-renders
+   while preserving scroll position + unsaved field values. */
+var CMS_SET_KEY=(typeof K!=='undefined'?K:'adm_'+CFG.slug+'_')+'cms_settings_tab';
+function cmsSettingsTabs(){return [
+ ['general','🏪',T('General','সাধারণ')],
+ ['payment','💳',T('Payment','পেমেন্ট')],
+ ['delivery','🚚',T('Delivery','ডেলিভারি')],
+ ['seo','🔎','SEO'],
+ ['security','🔐',T('Security & Backup','নিরাপত্তা ও ব্যাকআপ')]]}
+function cmsSettingsTab(){
+ try{var v=localStorage.getItem(CMS_SET_KEY);
+  if(cmsSettingsTabs().some(function(x){return x[0]===v}))return v;}catch(e){}
+ return 'general';}
+function cmsSettingsTitle(){
+ var hit=cmsSettingsTabs().filter(function(x){return x[0]===cmsSettingsTab()})[0];
+ return T('Settings','সেটিংস')+' — '+(hit?hit[2]:T('General','সাধারণ'));}
 function settingsSubnav(active){
- var items=[['set',T('General','সাধারণ')],['checkout',T('Payment','পেমেন্ট')],['delivery',T('Delivery','ডেলিভারি')],['seo','SEO']];
- return '<div class="cmsSubnav">'+items.map(function(x){
-  return '<button class="'+(active===x[0]?'on':'')+'" onclick="cmsSettingsGo(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
+ return '<div class="cmsSubnav" role="tablist" aria-label="'+esc(T('Settings sections','Settings section'))+'">'
+  +cmsSettingsTabs().map(function(x){
+   var on=active===x[0];
+   return '<button type="button" role="tab" id="cmsSetTab-'+x[0]+'" data-cms-set-tab="'+x[0]+'"'
+    +' aria-selected="'+(on?'true':'false')+'" aria-controls="cmsSetPanel-'+x[0]+'"'
+    +' tabindex="'+(on?'0':'-1')+'" class="'+(on?'on':'')+'"'
+    +' onclick="cmsSettingsGo(\''+x[0]+'\')" onkeydown="cmsSettingsKey(event,\''+x[0]+'\')">'
+    +'<span aria-hidden="true">'+x[1]+'</span>'+esc(x[2])+'</button>'}).join('')+'</div>';
 }
-window.cmsSettingsGo=function(where){
- if(where==='checkout'){tab='checkout';renderTabs();render();return}
- tab='set';renderTabs();render();
- var target=document.getElementById(where==='seo'?'cmsSeoCard':'cmsDeliveryCard');
- if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+function cmsApplySettingsTab(active){
+ [].slice.call(document.querySelectorAll('[data-cms-set-tab]')).forEach(function(b){
+  var on=b.getAttribute('data-cms-set-tab')===active;
+  b.classList.toggle('on',on);
+  b.setAttribute('aria-selected',on?'true':'false');
+  b.tabIndex=on?0:-1;});
+ [].slice.call(document.querySelectorAll('[data-cms-set-panel]')).forEach(function(pn){
+  pn.hidden=pn.getAttribute('data-cms-set-panel')!==active;});
+ var h=document.querySelector('#view .cmsTitle');
+ if(h)h.textContent=cmsSettingsTitle();
+}
+window.cmsSettingsKey=function(e,cur){
+ var ids=cmsSettingsTabs().map(function(x){return x[0]}),i=ids.indexOf(cur),next=null;
+ if(e.key==='ArrowRight')next=ids[(i+1)%ids.length];
+ else if(e.key==='ArrowLeft')next=ids[(i-1+ids.length)%ids.length];
+ else if(e.key==='Home')next=ids[0];
+ else if(e.key==='End')next=ids[ids.length-1];
+ else return;
+ e.preventDefault();cmsSettingsGo(next,{focus:true});
 };
+window.cmsSettingsGo=function(where,opts){
+ opts=opts||{};
+ if(where==='set')where='general';            /* legacy ids */
+ if(where==='checkout')where='payment';
+ if(!cmsSettingsTabs().some(function(x){return x[0]===where}))where='general';
+ try{localStorage.setItem(CMS_SET_KEY,where)}catch(e){}
+ /* in-place switch: already on the Settings page and target panel exists */
+ if(tab==='set'&&where!=='payment'&&document.querySelector('[data-cms-set-panel="'+where+'"]')){
+  cmsApplySettingsTab(where);
+  if(opts.focus){var b=document.getElementById('cmsSetTab-'+where);
+   if(b)b.focus({preventScroll:true});}
+  return;
+ }
+ /* crossing to/from Payment re-renders: keep scroll + unsaved values */
+ var keep={},sc=window.scrollY||0;
+ [].slice.call(document.querySelectorAll('#view input[id],#view select[id],#view textarea[id]'))
+  .forEach(function(el){keep[el.id]={v:el.value,c:el.checked}});
+ tab=(where==='payment')?'checkout':'set';
+ document.body.classList.remove('cmsMenuOpen');
+ renderTabs();render();
+ Object.keys(keep).forEach(function(id){if(id==='cmsLanguage')return;
+  var el=document.getElementById(id);if(!el||el.type==='file')return;
+  if(el.type==='checkbox'||el.type==='radio')el.checked=keep[id].c;
+  else el.value=keep[id].v;});
+ window.scrollTo(0,sc);                       /* no scroll jump */
+ var btn=document.getElementById('cmsSetTab-'+where);
+ if(btn)btn.focus({preventScroll:true});
+};
+function cmsSetPanel(el,id){
+ el.setAttribute('data-cms-set-panel',id);
+ el.setAttribute('role','tabpanel');
+ el.setAttribute('aria-labelledby','cmsSetTab-'+id);
+ if(!document.getElementById('cmsSetPanel-'+id))el.id='cmsSetPanel-'+id;
+ return el;
+}
 function renderSettingsExtra(){
  var v=document.getElementById('view'),s=payCfg(),seo=moduleSettings('seo');
- var sub=document.createElement('div');sub.innerHTML=settingsSubnav('set');
+ var active=cmsSettingsTab();if(active==='payment')active='general';
+ var sub=document.createElement('div');sub.innerHTML=settingsSubnav(active);
  v.insertBefore(sub,v.firstChild);
- var d=document.createElement('div');d.className='card';
+ /* --- General: language / identity / contact, grouped cleanly --- */
+ var d=document.createElement('div');d.className='card';cmsSetPanel(d,'general');
  d.innerHTML='<h3>🏪 '+T('General — Logo / Address / Phone','সাধারণ — লোগো / ঠিকানা / ফোন')+'</h3>'
-  +'<label>'+T('Language','ভাষা')+'</label><select id="cmsLanguage" onchange="cmsSetLanguage(this.value)">'
+  +'<p class="cmsSetGroup">🌐 '+T('Language','ভাষা')+'</p>'
+  +'<label>'+T('Admin language','অ্যাডমিনের ভাষা')+'</label><select id="cmsLanguage" onchange="cmsSetLanguage(this.value)">'
   +'<option value="en"'+(cmsLang()==='en'?' selected':'')+'>English</option>'
   +'<option value="bn"'+(cmsLang()==='bn'?' selected':'')+'>বাংলা</option></select>'
   +'<p><small>'+T('The CMS is in English by default. Choose বাংলা to switch the admin panel to Bangla — it applies instantly and stays saved on this device.','CMS by default English-এ থাকে। বাংলা বাছলে admin panel বাংলায় বদলে যাবে — সঙ্গে সঙ্গে apply হবে এবং এই device-এ save থাকবে।')+'</small></p>'
+  +'<p class="cmsSetGroup">🎨 '+T('Business identity','ব্যবসার পরিচয়')+'</p>'
   +(s.logo?'<img src="'+esc(s.logo)+'" style="height:56px;border-radius:4px;background:#fff;border:1px solid #dcdcde;padding:4px;margin-bottom:8px">':'')
   +field('cmsLogo',T('Logo URL','লোগোর URL'),s.logo,'https://…/logo.png')
   +'<label>'+T('Or upload a logo','অথবা logo upload')+'</label><input type="file" accept="image/*" id="cmsLogoFile">'
+  +'<p class="cmsSetGroup">📞 '+T('Contact','যোগাযোগ')+'</p>'
   +field('cmsAddress',T('Address','ঠিকানা'),s.address,T('Shop address, area, city','দোকানের ঠিকানা, এলাকা, শহর'))
   +field('cmsPhone',T('Phone (shown everywhere)','ফোন (সব জায়গায় দেখাবে)'),s.phone,'01XXXXXXXXX')
   +field('cmsEmail',T('Email','ইমেইল'),s.email,'shop@example.com')
   +'<button class="btn" onclick="cmsSaveSettings()">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>'
   +'<p><small>'+T('Logo, address and phone update everywhere on the website (header/footer/WhatsApp/call button) automatically. Change colours in Appearance &gt; Customize.','Logo, ঠিকানা আর phone website-এর সব জায়গায় (header/footer/WhatsApp/call button) নিজে নিজে বদলে যাবে। রঙ বদলাতে Appearance &gt; Customize।')+'</small></p>';
- v.insertBefore(d,sub.nextSibling); /* language + general first, visible at top */
- var del=document.createElement('div');del.className='card';del.id='cmsDeliveryCard';
+ v.insertBefore(d,sub.nextSibling);
+ /* --- Delivery --- */
+ var del=document.createElement('div');del.className='card';cmsSetPanel(del,'delivery');
  del.innerHTML='<h3>🚚 '+T('Delivery','ডেলিভারি')+'</h3>'
   +field('cmsDelivery',T('Delivery charge (৳)','ডেলিভারি চার্জ (৳)'),s.delivery,'60')
   +'<button class="btn" onclick="cmsSaveDelivery()">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>'
   +'<p><small>'+T('This charge is added at checkout. Area-wise zones come after the server is connected.','Checkout-এ এই charge যোগ হবে। Area-wise zone server connect-এর পর।')+'</small></p>';
  v.appendChild(del);
- var seoCard=document.createElement('div');seoCard.className='card';seoCard.id='cmsSeoCard';
+ /* --- SEO --- */
+ var seoCard=document.createElement('div');seoCard.className='card';cmsSetPanel(seoCard,'seo');
  seoCard.innerHTML='<h3>🔎 SEO</h3>'
   +field('cmsSeoTitle',T('Page title (shown on Google)','Page title (Google-এ দেখাবে)'),seo.title,'')
   +'<label>'+T('Meta description','Meta description')+'</label><textarea id="cmsSeoDesc" rows="2">'+esc(seo.meta_desc||'')+'</textarea>'
   +field('cmsSeoOg',T('OG image URL (Facebook share image)','OG image URL (Facebook share ছবি)'),seo.og_image,'https://…')
   +'<button class="btn" onclick="cmsSaveSeo()">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>';
  v.appendChild(seoCard);
+ /* --- native per-site cards, sorted into their tab ---
+    Business name/WhatsApp -> General (its duplicate delivery field is
+    dropped: Delivery tab owns the charge now; saveSettings guards sdel).
+    Change PIN + Backup -> Security & Backup. Unknown cards -> General. */
+ var native=[].slice.call(v.querySelectorAll(':scope > .card')).filter(function(c){
+  return !c.hasAttribute('data-cms-set-panel')});
+ var order={general:[],delivery:[del],seo:[seoCard],security:[]};
+ native.forEach(function(c){
+  if(c.querySelector('#newpin')||/exportJson/.test(c.innerHTML)){cmsSetPanel(c,'security');order.security.push(c);return}
+  if(c.querySelector('#sbiz')){
+   var sd=c.querySelector('#sdel');
+   if(sd){var lab=sd.previousElementSibling;
+    if(lab&&lab.tagName==='LABEL')lab.remove();sd.remove();}
+   var h3=c.querySelector('h3');
+   if(h3)h3.textContent='🏢 '+T('Business name & WhatsApp','ব্যবসার নাম ও WhatsApp');
+   cmsSetPanel(c,'general');order.general.push(c);return}
+  cmsSetPanel(c,'general');order.general.push(c);});
+ /* clean DOM order: tab bar, General, Delivery, SEO, Security */
+ [d].concat(order.general,order.delivery,order.seo,order.security)
+  .forEach(function(el){v.appendChild(el)});
+ cmsApplySettingsTab(active);
  var f=document.getElementById('cmsLogoFile');
  if(f)f.onchange=function(){var file=f.files[0];if(!file)return;
   if(file.size>400*1024){notice(T('Keep the logo under 400KB','Logo 400KB-এর মধ্যে রাখুন'),'err');renderNotice();return}
@@ -754,7 +1048,9 @@ function renderCheckout(){
   donation:T('NGO site — donation methods (bKash/Nagad) are primary.','NGO site — donation মাধ্যম (bKash/Nagad) প্রধান।'),
   inquiry:T('Inquiry-first site — checkout UI does not show on the website; methods stay ready in admin only.','Inquiry-first site — checkout UI website-এ দেখাবে না, মাধ্যম শুধু admin-এ ready থাকবে।')}[MODE]||'';
  var pending=(typeof orders!=='undefined'?orders:[]).filter(function(o){return o.payment_status==='payment_pending_verification'});
- var h=settingsSubnav('checkout')
+ try{localStorage.setItem(CMS_SET_KEY,'payment')}catch(e){}
+ var h=settingsSubnav('payment')
+  +'<div data-cms-set-panel="payment" role="tabpanel" id="cmsSetPanel-payment" aria-labelledby="cmsSetTab-payment">'
   +'<div class="card"><h3>💳 '+T('Payment Methods','পেমেন্ট মাধ্যম')+'</h3><p><small>'+note+T(' Enable/disable which methods are on from here.',' কোন মাধ্যম চালু থাকবে তা এখান থেকে enable/disable করুন।')+'</small></p></div>';
  h+=CoreCMS.METHODS.map(function(m){return methodCard(m,s)}).join('');
  h+='<button class="btn" onclick="cmsSaveCheckout()" style="margin:0 0 16px">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>';
@@ -764,7 +1060,7 @@ function renderCheckout(){
      +'<br><small>'+T('Sender: ','প্রেরক: ')+esc(o.sender_phone||'')+' · TrxID: <b>'+esc(o.txn_id||'')+'</b> · '+esc(o.time||'')+'</small></div>'
      +'<span class="row"><button class="btn2" onclick="cmsVerify('+i+',true)">✅ '+T('Verified','যাচাই হয়েছে')+'</button>'
      +'<button class="btn2 danger" onclick="cmsVerify('+i+',false)">'+T('Reject','বাতিল করুন')+'</button></span></div>'}).join('')
-   :'<p><small>'+T('No manual payments waiting for verification.','যাচাই বাকি কোনো manual payment নেই।')+'</small></p>')+'</div>';
+   :'<p><small>'+T('No manual payments waiting for verification.','যাচাই বাকি কোনো manual payment নেই।')+'</small></p>')+'</div></div>';
  v.innerHTML=h;
 }
 window.cmsSaveCheckout=function(){
@@ -944,8 +1240,8 @@ function setupChecklist(){
  var payOn=Object.keys(s.pay||{}).some(function(k){return s.pay[k]&&s.pay[k].on});
  var steps=[
   [T('Add a logo','Logo বসানো'),!!s.logo,'appearance'],
-  [T('Phone / WhatsApp number','Phone / WhatsApp নম্বর'),!!(s.phone||s.wa),'set'],
-  [T('Address','ঠিকানা (address)'),!!s.address,'set'],
+  [T('Phone / WhatsApp number','Phone / WhatsApp নম্বর'),!!(s.phone||s.wa),'set-general'],
+  [T('Address','ঠিকানা (address)'),!!s.address,'set-general'],
   [T('Turn on a payment method','Payment method চালু'),payOn,'checkout'],
   [T('Choose Features / Plugins ('+feats.on.length+' active)','Features / Plugins বাছাই ('+feats.on.length+' active)'),feats.on.length>0,'features'],
   [T('Add '+(CFG.itemLabel||'Items'),cmsLabel(CFG.itemLabel||'Items')+' যোগ করা'),(typeof items!=='undefined'&&items.length>0),'items']
@@ -954,7 +1250,7 @@ function setupChecklist(){
  return '<div class="card"><h3>🚀 '+T('Setup checklist','Setup checklist')+' — '+pct+'% '+T('ready','ready')+'</h3>'
   +'<div class="cmsProgress"><i style="width:'+pct+'%"></i></div>'
   +steps.map(function(x){return '<div class="cmsCheck"><span class="'+(x[1]?'done':'todo')+'">'+(x[1]?'✓':'○')+'</span> '+esc(x[0])
-   +(x[1]?'':'<a href="#" onclick="tab=\''+x[2]+'\';renderTabs();render();return false">'+T('Do it now →','এখনই করুন →')+'</a>')+'</div>'}).join('')+'</div>';
+   +(x[1]?'':'<a href="#" onclick="'+(x[2]==='set-general'?'cmsSettingsGo(\'general\')':'tab=\''+x[2]+'\';renderTabs();render()')+';return false">'+T('Do it now →','এখনই করুন →')+'</a>')+'</div>'}).join('')+'</div>';
 }
 function recentCard(){
  var list=(typeof orders!=='undefined'?orders:[]).slice(-5).reverse();
@@ -1014,7 +1310,9 @@ function polishPlugins(){
  bar.innerHTML='<div class="cmsToolbar" style="margin:0"><input type="search" placeholder="🔎 '+T('Plugin search…','প্লাগইন খুঁজুন…')+'" oninput="cmsPluginFilter()">'
   +'<span class="cmsFilterBtns"><button class="btn2 on" data-f="all" onclick="cmsPluginState(this)">'+T('All','সব')+'</button>'
   +'<button class="btn2" data-f="active" onclick="cmsPluginState(this)">'+T('Active','চালু')+'</button>'
-  +'<button class="btn2" data-f="inactive" onclick="cmsPluginState(this)">'+T('Inactive','বন্ধ')+'</button></span>'
+  +'<button class="btn2" data-f="inactive" onclick="cmsPluginState(this)">'+T('Inactive','বন্ধ')+'</button>'
+  +'<button class="btn2" data-f="included" onclick="cmsPluginState(this)">'+T('Included','Included')+'</button>'
+  +'<button class="btn2" data-f="paid" onclick="cmsPluginState(this)">🔒 '+T('Paid add-ons','Paid add-on')+'</button></span>'
   +'<small id="cmsPluginCount"></small></div>';
  var first=v.querySelector('.card');v.insertBefore(bar,first?first.nextSibling:null);
  cmsPluginFilter();
@@ -1027,7 +1325,10 @@ window.cmsPluginFilter=function(){
  var f=(document.querySelector('.cmsFilterBtns button.on')||{}).dataset;
  f=f?f.f:'all';var shown=0;
  [].slice.call(document.querySelectorAll('.cmsPlugin')).forEach(function(r){
-  var ok=r.textContent.toLowerCase().indexOf(q)>=0&&(f==='all'||r.classList.contains(f));
+  var tierOk=f==='all'||(f==='included'&&r.getAttribute('data-tier')==='included')
+   ||(f==='paid'&&/^paid_/.test(r.getAttribute('data-tier')||''))
+   ||r.classList.contains(f);
+  var ok=r.textContent.toLowerCase().indexOf(q)>=0&&tierOk;
   r.style.display=ok?'':'none';if(ok)shown++;});
  [].slice.call(document.querySelectorAll('#view .card')).forEach(function(c){
   var rows=c.querySelectorAll('.cmsPlugin');if(!rows.length)return;
